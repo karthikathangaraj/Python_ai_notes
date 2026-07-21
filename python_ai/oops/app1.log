@@ -1,0 +1,24 @@
+2026-07-15 12:06:09,067 - ERROR - Calculation failed
+Traceback (most recent call last):
+  File "F:\python_ai\oops\loggng.py", line 41, in <module>
+    10 / 0
+    ~~~^~~
+ZeroDivisionError: division by zero
+2026-07-15 12:07:50,360 - ERROR - Calculation failed
+Traceback (most recent call last):
+  File "F:\python_ai\oops\loggng.py", line 41, in <module>
+    10 / 0
+    ~~~^~~
+ZeroDivisionError: division by zero
+2026-07-15 12:08:27,955 - ERROR - Calculation failed
+Traceback (most recent call last):
+  File "F:\python_ai\oops\loggng.py", line 41, in <module>
+    10 / 0
+    ~~~^~~
+ZeroDivisionError: division by zero
+2026-07-15 12:08:27,961 - ERROR - Unexpected error occurred
+Traceback (most recent call last):
+  File "F:\python_ai\oops\loggng.py", line 66, in <module>
+    print(numbers[5])
+          ~~~~~~~^^^
+IndexError: list index out of range
