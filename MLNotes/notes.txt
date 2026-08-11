@@ -1,0 +1,317 @@
+Customer Complaint 
+
+
++----------------------+
+| Signal Strength      |
+| Call Drops           |
+| Internet Speed       |
++----------------------+
+
+Decision Tree Classifier 
+
+
++----------------------+
+| High Priority        |
+| Medium Priority      |
+| Low Priority         |
++----------------------+ 
+
+                Call Drops > 5 ?
+                 /          \
+              Yes            No
+               |              |
+       Signal < 50 ?      Internet > 60 ?
+          /      \          /         \
+      High     Medium     Low      Medium
+
+
+
+A telecom company wants to recommend the best mobile plan to a customer.
+
+Possible plans:
+
+Basic Plan
+Silver Plan
+Gold Plan      
+Monthly Usage (GB)	Monthly Bill (₹)	Calls (Hours)	Plan
+5	    	20	Basic
+8	        299	30	Basic
+20	        599	80	Silver
+25	        699	90	Silver
+40	        999	150	Gold
+50	        1299	200	Gold
+6	249	25	Basic
+22	649	85	Silver
+45	1099	180	Gold
+
+A telecom company wants to classify 
+customers based on the services they use.
+
+A customer can subscribe to:
+
+📞 Voice Calling
+🌐 5G Service
+📺 OTT Subscription
+✈️ International Roaming
+
+A customer can have more than one service.
+
+Data Usage (GB)	Monthly Bill (₹)
+5	      250
+10	400
+15	550
+20	700
+25	850
+30	1000
+
+
+
+
+          Telecom Dataset
+                 │
+                 ▼
+     Multiple Input Features
+                 │
+     ┌───────────┼────────────┐
+     │           │            │
+     ▼           ▼            ▼
+Data Usage   Call Hours      SMS
+     │           │            │
+     ▼           ▼            ▼
+    OTT      Roaming     Intl Calls
+                 │
+                 ▼
+         Lasso Regression
+                 │
+                 ▼
+      Removes Unimportant Features
+                 │
+                 ▼
+      Predict Monthly Bill
+
+
+                    Telecom Dataset
+                     │
+                     ▼
+        Multiple Input Features
+                     │
+     ┌───────────────┼───────────────┐
+     ▼               ▼               ▼
+ Data Usage     Call Hours        SMS
+     │               │               │
+     ▼               ▼               ▼
+    OTT         Roaming      Intl Calls
+                     │
+                     ▼
+             Elastic Net
+         (Ridge + Lasso)
+                     │
+          ┌──────────┴──────────┐
+          ▼                     ▼
+ Reduce Large            Remove Less
+ Coefficients         Important Features
+          │                     │
+          └──────────┬──────────┘
+                     ▼
+          Predict Monthly Bill
+
+
+
+                  DataUsage <= 17.5
+                  /              \
+               Yes                No
+              /                    \
+      DataUsage <= 7.5         DataUsage <= 27.5
+          /        \              /          \
+      ₹250       ₹600         ₹1100      ₹1450 
+
+
+
+
+
+          Telecom Customer
+                    │
+                    ▼
+             Data Usage (GB)
+                    │
+                    ▼
+      Support Vector Regression
+                    │
+                    ▼
+        Predicted Monthly Bill (₹) 
+
+
+
+
+              Start
+                 │
+                 ▼
+          Choose K
+                 │
+                 ▼
+      Pick Random Centroids
+                 │
+                 ▼
+      Calculate Distance
+                 │
+                 ▼
+ Assign Points to Nearest Cluster
+                 │
+                 ▼
+ Calculate New Centroids
+                 │
+                 ▼
+ Centroids Changed?
+        │
+   Yes  ▼
+ Repeat Again
+        │
+        ▼
+       No
+        │
+        ▼
+      Finished
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+120
+121
+122
+
+160
+161
+162
+
+190
+191
+192 
+
+(120 121)  122   (160,161)   162  (190 191) 192 
+
+(120 121 122)   (160 161 162)  (190 191 192) 
+
+   All Students
+                    │
+        ┌───────────┴───────────┐
+        │                       │
+   120-122                 160-192
+        │                  ┌────┴────┐
+        │             160-162    190-192
+
+
++-----+-----+-----+-----+
+|  S  |  F  |  F  |  F  |
++-----+-----+-----+-----+
+|  F  |  H  |  F  |  H  |
++-----+-----+-----+-----+
+|  F  |  F  |  F  |  H  |
++-----+-----+-----+-----+
+|  H  |  F  |  F  |  G  |
++-----+-----+-----+-----+
+
+
+
+
+
+
+
+
+
++-----+-----+-----+-----+
+| S   |     |     |     |
++-----+-----+-----+-----+
+|     | XXX |     |     |
++-----+-----+-----+-----+
+|     | XXX |     |     |
++-----+-----+-----+-----+
+|     |     |     | G   |
++-----+-----+-----+-----+
+
+S = Start
+G = Goal 
+XXX = Workers (Obstacle)
+
+
+These two concepts answer two important questions:
+
+How reliable is my model? → Cross-Validation
+How good is my model? → Evaluation Metrics 
+
+K-Fold Cross-Validation
+
+
+Round	Accuracy
+1	92%
+2	95%
+3	90%
+4	93%
+5	94%
+
+
+Hold-Out Validation 
+Stratified K-Fold 
+
+
+Classification Metrics 
+
+1. Accuracy A=CP/TP
+ from sklearn.metrics import accuracy_score
+ from sklearn.metrics import confusion_matrix
+ from sklearn.metrics import classification_report
+ from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_squared_error
+from sklearn.metrics import r2_score
+2. Confusion Matrix
+
+3. Precision P=Tp/Tp+Fp
+
+4. Recall (Sensitivity) Re=Tp/TP+Fn
+
+5. F1 Score f1=2*(P*Re)/(P+Re)
+ 
+
+Regression Metrics 
+1. Mean Absolute Error (MAE) Average(|Actual − Predicted|) 
+2. Mean Squared Error (MSE)Average((Actual − Predicted)²)
+ 3.Root Mean Squared Error (RMSE) 
+ mean_squared_error(..., squared=False) instead.)
+ 4.R² Score 
+
+ Hours Studied	Marks
+2	30
+4	50
+6	70
+8	90 
+5   10 
+What is Regularization? 
+Regularization is a technique that prevents overfitting by discouraging overly complex models.
+
+Instead of allowing the model to fit every tiny fluctuation, it adds a penalty for complexity.
+
+The result:
+
+Simpler model
+Better generalization
+Better performance on unseen data
