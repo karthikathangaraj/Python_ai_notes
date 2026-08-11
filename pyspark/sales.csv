@@ -1,0 +1,11 @@
+order_id,customer,product,category,quantity,price,city
+1001,Arun,Laptop,Electronics,1,55000,Chennai
+1002,Priya,Mouse,Accessories,3,800,Bangalore
+1003,Ravi,Keyboard,Accessories,2,1500,Chennai
+1004,Meena,Monitor,Electronics,1,18000,Hyderabad
+1005,Kumar,Laptop,Electronics,2,55000,Coimbatore
+1006,Divya,Headset,Accessories,2,2500,Chennai
+1007,Suresh,Mouse,Accessories,5,800,Madurai
+1008,Anitha,Laptop,Electronics,1,62000,Bangalore
+1009,Vijay,Keyboard,Accessories,4,1500,Chennai
+1010,Lakshmi,Monitor,Electronics,2,18000,Hyderabad

@@ -1,0 +1,211 @@
+1. What is Big Data? 
+Big Data means extremely large, fast-growing,
+ and complex amounts of data that traditional
+  computer systems cannot
+ efficiently store, process, and analyze. 
+
+ Data = information. 
+ 
+Why do we need Big Data? 
+Big Data technologies. 
+Hadoop
+Spark
+PySpark
+Kafka
+Hive
+HDFS  
+
+
+
+
+
+          10 TB Big Data
+                ↓
+      ┌─────────┼─────────┐
+      ↓         ↓         ↓
+   Computer 1 Computer 2 Computer 3
+     3 TB       3 TB       4 TB
+      ↓         ↓         ↓
+      └─────────┼─────────┘
+                ↓
+          Final Result
+
+
+Hadoop
+  │
+  ├── HDFS       → Storage
+  │
+  └── MapReduce  → Processing
+
+cluster 
+Node
+   HADOOP
+                    │
+       ┌────────────┼────────────┐
+       ↓            ↓            ↓
+      HDFS       MapReduce      YARN
+   Storage       Processing   Resource Mgmt 
+
+
+spark:
+100 GB
+   ↓
+Split data
+   ↓
+Process
+   ↓
+Write intermediate results to disk
+   ↓
+Read again
+   ↓
+Final result
+
+100 GB
+   ↓
+Split across machines
+   ↓
+Process
+   ↓
+Keep useful intermediate data in memory
+   ↓
+Continue processing
+   ↓
+Final result
+
+
+
+
+
+
+
+            10 Million Records
+                      ↓
+          ┌───────────┼───────────┐
+          ↓           ↓           ↓
+       Worker 1    Worker 2    Worker 3
+          ↓           ↓           ↓
+       Filter       Filter       Filter
+       age > 30     age > 30     age > 30
+          ↓           ↓           ↓
+          └───────────┼───────────┘
+                      ↓
+                  Final Data
+
+
+
+
+
+                      SPARK APPLICATION
+                           │
+                     Driver Program
+                           │
+                 ┌─────────┴─────────┐
+                 ↓                   ↓
+             Executor             Executor
+                 ↓                   ↓
+             Tasks                 Tasks
+
+
+
+                              BIG DATA
+                    ↓
+              Need to process
+             huge datasets
+                    ↓
+               APACHE SPARK
+                    ↓
+       Distributed processing engine
+                    ↓
+                 PySpark
+                    ↓
+             Python interface
+                    ↓
+        Data Engineers write Python
+                    ↓
+       Spark processes data across
+             multiple machines 
+
+
+RDD Partition               
+
+1  2  3  4  5  6  7  8 
+
+Group 1 → 1  2
+Group 2 → 3  4
+Group 3 → 5  6
+Group 4 → 7  8 
+RDD
+ │
+ ├── Partition 1 → [1, 2]
+ ├── Partition 2 → [3, 4]
+ ├── Partition 3 → [5, 6]
+ └── Partition 4 → [7, 8] 
+
+
+BIG DATA
+   ↓
+split into partitions
+   ↓
+process partitions
+   ↓
+result
+
+RDD Persistence  
+
+First use:
+Data → clean → filter → transform → result
+
+Second use:
+Data → clean → filter → transform → result
+
+Third use:
+Data → clean → filter → transform → result 
+
+With cache() 
+Data
+ ↓
+clean
+ ↓
+filter
+ ↓
+transform
+ ↓
+RESULT
+ ↓
+cache
+ │
+ ├── use 1
+ ├── use 2
+ └── use 3 
+
+
+
+Executor 1                Executor 2                Executor 3
+   |                         |                         |
+Employee data             Employee data             Employee data
+   |                         |                         |
+   └────────────── Shuffle employee data ────────────┘
+                         ↓
+                      JOIN
+                    Small Department DF
+                           |
+             ┌─────────────┼─────────────┐
+             ↓             ↓             ↓
+         Executor 1    Executor 2    Executor 3
+             |             |             |
+          Employees     Employees     Employees
+             |             |             |
+             ↓             ↓             ↓
+           JOIN          JOIN          JOIN
+
+
+CSV
+ ↓
+Row-oriented / plain text      
+Easy to read, but larger and slower for big analytics      
+
+ORC / Parquet
+ ↓
+Column-oriented
+ ↓
+Compressed + optimized for analytics
